@@ -133,7 +133,8 @@
 </div>
 
 <script>
-  const API_BASE = "http://localhost:5000";
+  const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+  const SYSTEM_INSTRUCTION = "You are InsightIQ, an intelligent market research assistant. Provide concise, well-structured market intelligence with key facts, trends, and actionable insights. Use bullet points where helpful. Always cite confidence levels (High/Medium/Low) for key claims.";
 
   const promptInput = document.getElementById("dash-prompt");
   const askBtn      = document.getElementById("dash-ask-btn");
@@ -144,6 +145,14 @@
 
   async function askGemini(prompt) {
     if (!prompt.trim()) return;
+
+    const apiKey = localStorage.getItem("gemini-api-key");
+    if (!apiKey) {
+      errorBox.textContent   = "⚠️ No API key found. Go to Settings → paste your Gemini API key → Save Changes.";
+      errorBox.style.display = "block";
+      return;
+    }
+
     askBtn.disabled = true;
     askBtn.textContent = "Thinking…";
     answerBox.style.display = "none";
@@ -151,35 +160,38 @@
     answerText.textContent  = "";
 
     try {
-      const res  = await fetch(`${API_BASE}/api/research`, {
+      const res = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+          contents: [{ parts: [{ text: prompt }] }]
+        }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Server error");
-      answerText.textContent = data.answer;
-      modelBadge.textContent = `· ${data.model}`;
+      if (!res.ok) throw new Error(data.error?.message || "Gemini API error");
+      const answer = data.candidates?.[0]?.content?.parts?.[0]?.text || "(No response)";
+      answerText.textContent  = answer;
+      modelBadge.textContent  = "· gemini-2.5-flash";
       answerBox.style.display = "block";
     } catch (err) {
       errorBox.textContent   = `⚠️ ${err.message}`;
       errorBox.style.display = "block";
     } finally {
-      askBtn.disabled    = false;
-      askBtn.innerHTML   = '<svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Ask AI';
+      askBtn.disabled  = false;
+      askBtn.innerHTML = '<svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Ask AI';
     }
   }
 
   askBtn.addEventListener("click", () => askGemini(promptInput.value));
   promptInput.addEventListener("keydown", (e) => { if (e.key === "Enter") askGemini(promptInput.value); });
 
-  // Suggestion tags — fill input and fire
   document.querySelectorAll(".ask-tag[data-prompt]").forEach((tag) => {
     tag.addEventListener("click", () => {
       promptInput.value = tag.dataset.prompt;
       askGemini(tag.dataset.prompt);
     });
-  })
+  });
 </script>
 </body>
 </html>
