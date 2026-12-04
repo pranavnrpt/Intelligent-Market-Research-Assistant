@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightIQ – Sentiment Analysis</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
+    <div><span class="logo-text">InsightIQ</span><small class="logo-sub">Market Research AI</small></div>
+  </div>
+  <nav>
+    <div class="nav-section">Research</div>
+    <a href="index.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="ai-search.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>AI Search</a>
+    <a href="market-trends.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Market Trends</a>
+    <a href="competitor-intel.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Competitor Intel</a>
+    <a href="sentiment.html" class="active"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Sentiment Analysis</a>
+    <div class="nav-section">Reports</div>
+    <a href="my-reports.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Reports</a>
+    <a href="analytics.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <a href="scheduled-scans.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Scheduled Scans</a>
+    <div class="nav-section">System</div>
+    <a href="settings.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="avatar">AK</div><div><div class="sf-name">Arjun Kapoor</div><div class="sf-role">Strategy Analyst</div></div></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left"><h1>Sentiment Analysis</h1><p>AI NLP across 450,000 market mentions · Updated hourly</p></div>
+    <div class="topbar-right">
+      <a href="my-reports.html" class="btn btn-outline">Export Report</a>
+      <a href="scheduled-scans.html" class="btn btn-primary">Schedule Scan</a>
+    </div>
+  </header>
+  <div class="content">
+
+    <div class="grid-3">
+      <div class="stat-card"><div class="stat-icon si-green"><svg width="22" height="22" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div><div class="stat-label">Positive Mentions</div><div class="stat-val">62%</div><div class="stat-delta delta-up">↑ 4% vs last week</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-amber"><svg width="22" height="22" fill="none" stroke="#b45309" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div><div class="stat-label">Neutral Mentions</div><div class="stat-val">24%</div><div class="stat-delta">Stable</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-red"><svg width="22" height="22" fill="none" stroke="#b91c1c" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div><div class="stat-label">Negative Mentions</div><div class="stat-val">14%</div><div class="stat-delta delta-up">↓ 2% improvement</div></div></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Overall Sentiment -->
+      <div class="card">
+        <div class="card-header"><h3>Overall Market Sentiment</h3><span class="sub">450K mentions · All sources</span></div>
+        <div class="card-body">
+          <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Aggregated from News, Reddit, Twitter/X, LinkedIn, and earnings calls.</p>
+          <div class="sentiment-row"><span class="sent-label">Positive</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:62%"></div></div><span class="sent-pct" style="color:var(--green)">62%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Neutral</span><div class="sent-bar-bg"><div class="sent-bar sb-amber" style="width:24%"></div></div><span class="sent-pct" style="color:var(--amber)">24%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Negative</span><div class="sent-bar-bg"><div class="sent-bar sb-red" style="width:14%"></div></div><span class="sent-pct" style="color:var(--red)">14%</span></div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+            <div style="font-size:12px;font-weight:700;margin-bottom:12px;color:var(--muted);">BY SOURCE</div>
+            <div class="sentiment-row"><span class="sent-label" style="font-size:12px;">Twitter/X</span><div class="sent-bar-bg"><div class="sent-bar sb-blue" style="width:68%"></div></div><span class="sent-pct" style="font-size:12px;">68%</span></div>
+            <div class="sentiment-row"><span class="sent-label" style="font-size:12px;">LinkedIn</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:74%"></div></div><span class="sent-pct" style="font-size:12px;color:var(--green)">74%</span></div>
+            <div class="sentiment-row"><span class="sent-label" style="font-size:12px;">Reddit</span><div class="sent-bar-bg"><div class="sent-bar sb-amber" style="width:48%"></div></div><span class="sent-pct" style="font-size:12px;color:var(--amber)">48%</span></div>
+            <div class="sentiment-row"><span class="sent-label" style="font-size:12px;">News</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:61%"></div></div><span class="sent-pct" style="font-size:12px;color:var(--green)">61%</span></div>
+            <div class="sentiment-row"><span class="sent-label" style="font-size:12px;">Earnings Calls</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:82%"></div></div><span class="sent-pct" style="font-size:12px;color:var(--green)">82%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- By Sector -->
+      <div class="card">
+        <div class="card-header"><h3>Sentiment by Sector</h3><span class="sub">Positive score %</span></div>
+        <div class="card-body">
+          <div class="sentiment-row"><span class="sent-label">AI / ML</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:88%"></div></div><span class="sent-pct" style="color:var(--green)">88%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Space Tech</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:84%"></div></div><span class="sent-pct" style="color:var(--green)">84%</span></div>
+          <div class="sentiment-row"><span class="sent-label">HealthTech</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:78%"></div></div><span class="sent-pct" style="color:var(--green)">78%</span></div>
+          <div class="sentiment-row"><span class="sent-label">FinTech</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:71%"></div></div><span class="sent-pct" style="color:var(--green)">71%</span></div>
+          <div class="sentiment-row"><span class="sent-label">CleanTech</span><div class="sent-bar-bg"><div class="sent-bar sb-green" style="width:67%"></div></div><span class="sent-pct" style="color:var(--green)">67%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Cybersecurity</span><div class="sent-bar-bg"><div class="sent-bar sb-amber" style="width:55%"></div></div><span class="sent-pct" style="color:var(--amber)">55%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Retail</span><div class="sent-bar-bg"><div class="sent-bar sb-amber" style="width:52%"></div></div><span class="sent-pct" style="color:var(--amber)">52%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Real Estate</span><div class="sent-bar-bg"><div class="sent-bar sb-red" style="width:38%"></div></div><span class="sent-pct" style="color:var(--red)">38%</span></div>
+          <div class="sentiment-row"><span class="sent-label">Crypto/Web3</span><div class="sent-bar-bg"><div class="sent-bar sb-red" style="width:34%"></div></div><span class="sent-pct" style="color:var(--red)">34%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Signals -->
+    <div class="card">
+      <div class="card-header"><h3>Top Sentiment Signals Today</h3><a href="my-reports.html" class="link">Save report →</a></div>
+      <div class="card-body" style="padding:12px 18px;">
+        <div class="insight-item"><div class="insight-icon ii-green"><svg width="18" height="18" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div><div><div class="insight-title">AI sector sentiment hits 12-month high</div><div class="insight-desc">Driven by GPT-5 launch reviews, enterprise AI deals, and positive earnings from cloud providers.</div><div class="insight-time">1 hour ago · 3,400 mentions · Score: +88%</div></div></div>
+        <div class="insight-item"><div class="insight-icon ii-red"><svg width="18" height="18" fill="none" stroke="#b91c1c" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg></div><div><div class="insight-title">Crypto market trust declining post-regulation</div><div class="insight-desc">New SEC rulings and exchange compliance costs driving negative retail sentiment.</div><div class="insight-time">3 hours ago · 1,890 mentions · Score: -34%</div></div></div>
+        <div class="insight-item"><div class="insight-icon ii-amber"><svg width="18" height="18" fill="none" stroke="#b45309" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div><div class="insight-title">EV sentiment mixed on supply chain fears</div><div class="insight-desc">Positive on new model launches; negative on lithium pricing and charging infrastructure gaps.</div><div class="insight-time">5 hours ago · 2,100 mentions · Score: +51%</div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

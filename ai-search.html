@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightIQ – AI Search</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
+    <div><span class="logo-text">InsightIQ</span><small class="logo-sub">Market Research AI</small></div>
+  </div>
+  <nav>
+    <div class="nav-section">Research</div>
+    <a href="index.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="ai-search.html" class="active"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>AI Search</a>
+    <a href="market-trends.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Market Trends</a>
+    <a href="competitor-intel.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Competitor Intel</a>
+    <a href="sentiment.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Sentiment Analysis</a>
+    <div class="nav-section">Reports</div>
+    <a href="my-reports.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Reports</a>
+    <a href="analytics.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <a href="scheduled-scans.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Scheduled Scans</a>
+    <div class="nav-section">System</div>
+    <a href="settings.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="avatar">AK</div>
+    <div><div class="sf-name">Arjun Kapoor</div><div class="sf-role">Strategy Analyst</div></div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left"><h1>AI Search</h1><p>Ask any market research question — powered by InsightIQ AI</p></div>
+    <div class="topbar-right">
+      <a href="my-reports.html" class="btn btn-outline">Save to Reports</a>
+      <a href="index.html" class="btn btn-primary">← Dashboard</a>
+    </div>
+  </header>
+  <div class="content">
+
+    <div class="ask-bar-wrap">
+      <div class="ask-bar">
+        <svg width="22" height="22" fill="none" stroke="#6366f1" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="search-prompt" type="text" placeholder='e.g. "Top AI market trends Q4 2026" or "Compare Tesla vs Rivian market share"' style="font-size:15px;" />
+        <button id="search-ask-btn" class="ask-btn"><svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Ask AI</button>
+      </div>
+      <div class="ask-tags">
+        <span class="ask-tag" data-prompt="What are the top growing market sectors in Q4 2026?">🔥 Top growing sectors 2026</span>
+        <span class="ask-tag" data-prompt="What are the latest FinTech funding trends?">💹 FinTech funding trends</span>
+        <span class="ask-tag" data-prompt="What are the most significant M&A deals in tech in 2026?">📰 Recent M&A activity</span>
+        <span class="ask-tag" data-prompt="Which emerging markets offer the best investment opportunity in 2026?">🌍 Emerging markets opportunity</span>
+        <span class="ask-tag" data-prompt="What is the current AI adoption rate in enterprise companies?">🤖 Enterprise AI adoption rate</span>
+        <span class="ask-tag" data-prompt="Compare EV market share by brand in 2026.">⚡ EV market share by brand</span>
+        <span class="ask-tag" data-prompt="What is the HealthTech investment landscape in 2026?">🏥 HealthTech investment 2026</span>
+        <span class="ask-tag" data-prompt="How is cybersecurity spending growing in 2026?">🔐 Cybersecurity spending growth</span>
+      </div>
+    </div>
+
+    <!-- Live AI Answer Card -->
+    <div id="answer-card" class="card" style="display:none;">
+      <div class="card-header">
+        <h3 id="answer-title">🤖 AI Answer</h3>
+        <span class="badge badge-green">Live · Gemini</span>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:36px;height:36px;border-radius:9px;background:#ede9fe;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:13px;">InsightIQ AI</strong>
+              <span id="answer-model" style="font-size:11px;color:#818cf8;"></span>
+            </div>
+            <div id="answer-text" style="font-size:13px;line-height:1.75;color:var(--text);white-space:pre-wrap;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error box -->
+    <div id="search-error" style="display:none;background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:14px 18px;font-size:13px;color:#b91c1c;margin-bottom:20px;"></div>
+
+    <!-- Loading skeleton -->
+    <div id="loading-card" class="card" style="display:none;">
+      <div class="card-body" style="display:flex;gap:12px;align-items:center;">
+        <div style="width:36px;height:36px;border-radius:9px;background:#ede9fe;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:pulse 1.2s infinite;">
+          <svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="height:12px;background:#e0e7ff;border-radius:6px;width:60%;margin-bottom:8px;animation:pulse 1.2s infinite;"></div>
+          <div style="height:10px;background:#e0e7ff;border-radius:6px;width:80%;margin-bottom:6px;animation:pulse 1.2s infinite;"></div>
+          <div style="height:10px;background:#e0e7ff;border-radius:6px;width:50%;animation:pulse 1.2s infinite;"></div>
+        </div>
+      </div>
+    </div>
+    <style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
+
+    <!-- Recent searches -->
+    <div class="card">
+      <div class="card-header"><h3>Recent Searches</h3><span class="sub">Last 7 days</span></div>
+      <table>
+        <thead><tr><th>Query</th><th>Sources</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Top AI market trends Q4 2026</strong></td><td>1,240</td><td>Dec 4, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
+          <tr><td><strong>EV supply chain risk analysis</strong></td><td>870</td><td>Dec 3, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
+          <tr><td><strong>FinTech M&A landscape Nov 2026</strong></td><td>530</td><td>Dec 3, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
+          <tr><td><strong>ESG regulation impact EU tech sector</strong></td><td>740</td><td>Dec 2, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
+          <tr><td><strong>Quantum computing commercial readiness</strong></td><td>320</td><td>Dec 1, 2026</td><td><span class="badge badge-amber">Partial</span></td><td><a href="#" class="link">View</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API_BASE = "http://localhost:3001";
+
+  const promptInput  = document.getElementById("search-prompt");
+  const askBtn       = document.getElementById("search-ask-btn");
+  const answerCard   = document.getElementById("answer-card");
+  const answerTitle  = document.getElementById("answer-title");
+  const answerText   = document.getElementById("answer-text");
+  const answerModel  = document.getElementById("answer-model");
+  const errorBox     = document.getElementById("search-error");
+  const loadingCard  = document.getElementById("loading-card");
+
+  async function askGemini(prompt) {
+    if (!prompt.trim()) return;
+
+    // Reset state
+    askBtn.disabled    = true;
+    askBtn.textContent = "Thinking…";
+    answerCard.style.display  = "none";
+    errorBox.style.display    = "none";
+    loadingCard.style.display = "block";
+    answerText.textContent    = "";
+
+    try {
+      const res  = await fetch(`${API_BASE}/api/research`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Server error");
+
+      answerTitle.textContent = `🤖 AI Answer — "${prompt.length > 60 ? prompt.slice(0, 60) + "…" : prompt}"`;
+      answerText.textContent  = data.answer;
+      answerModel.textContent = `· ${data.model}`;
+      answerCard.style.display = "block";
+
+      // Append to history table
+      addToHistory(prompt);
+    } catch (err) {
+      errorBox.textContent   = `⚠️ ${err.message}. Make sure the backend is running: cd market-research && node server.js`;
+      errorBox.style.display = "block";
+    } finally {
+      loadingCard.style.display = "none";
+      askBtn.disabled = false;
+      askBtn.innerHTML = '<svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Ask AI';
+    }
+  }
+
+  function addToHistory(prompt) {
+    const tbody = document.querySelector("#history-table tbody");
+    if (!tbody) return;
+    const tr = document.createElement("tr");
+    const now = new Date().toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+    tr.innerHTML = `<td><strong>${prompt}</strong></td><td>Live</td><td>${now}</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td>`;
+    tbody.insertBefore(tr, tbody.firstChild);
+  }
+
+  askBtn.addEventListener("click", () => askGemini(promptInput.value));
+  promptInput.addEventListener("keydown", (e) => { if (e.key === "Enter") askGemini(promptInput.value); });
+
+  document.querySelectorAll(".ask-tag[data-prompt]").forEach((tag) => {
+    tag.addEventListener("click", () => {
+      promptInput.value = tag.dataset.prompt;
+      askGemini(tag.dataset.prompt);
+    });
+  });
+</script>
+</body>
+</html>

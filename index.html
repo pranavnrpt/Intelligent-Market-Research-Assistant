@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightIQ – Dashboard</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+    </div>
+    <div><span class="logo-text">InsightIQ</span><small class="logo-sub">Market Research AI</small></div>
+  </div>
+  <nav>
+    <div class="nav-section">Research</div>
+    <a href="index.html" class="active"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="ai-search.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>AI Search</a>
+    <a href="market-trends.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Market Trends</a>
+    <a href="competitor-intel.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Competitor Intel</a>
+    <a href="sentiment.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Sentiment Analysis</a>
+    <div class="nav-section">Reports</div>
+    <a href="my-reports.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Reports</a>
+    <a href="analytics.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <a href="scheduled-scans.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Scheduled Scans</a>
+    <div class="nav-section">System</div>
+    <a href="settings.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="avatar">AK</div>
+    <div><div class="sf-name">Arjun Kapoor</div><div class="sf-role">Strategy Analyst</div></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left"><h1>Dashboard</h1><p>AI-powered competitive intelligence · Last synced 4 min ago</p></div>
+    <div class="topbar-right">
+      <a href="my-reports.html" class="btn btn-outline"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Reports</a>
+      <a href="ai-search.html" class="btn btn-primary"><svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>New Research</a>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- Challenge Banner -->
+    <div class="challenge-banner">
+      <div class="challenge-text">
+        <h2>The Challenge: Information Overload in Market Research</h2>
+        <p>Businesses today are drowning in data — millions of news articles, social signals, analyst reports, and competitor moves published every day. Traditional research takes days or weeks, is expensive, and is already outdated by the time it's delivered. InsightIQ solves this with real-time AI-driven synthesis.</p>
+        <div class="challenge-pills">
+          <span class="pill">📊 Real-time Data Fusion</span>
+          <span class="pill">🤖 AI Summarisation</span>
+          <span class="pill">🔍 Competitor Tracking</span>
+          <span class="pill">📈 Trend Forecasting</span>
+          <span class="pill">💬 Sentiment Signals</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:28px;flex-shrink:0;">
+        <div class="challenge-stat"><div class="big">73%</div><small>of research teams say<br>manual research is too slow</small></div>
+        <div class="challenge-stat"><div class="big">12×</div><small>faster insights<br>with AI assistance</small></div>
+      </div>
+    </div>
+
+    <!-- Ask Bar -->
+    <div class="ask-bar-wrap">
+      <div class="ask-bar">
+        <svg width="20" height="20" fill="none" stroke="#6366f1" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="dash-prompt" type="text" placeholder='Ask InsightIQ — e.g. "What are the top EV market trends in Q4 2026?"' />
+        <button id="dash-ask-btn" class="ask-btn"><svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Ask AI</button>
+      </div>
+      <div class="ask-tags">
+        <span class="ask-tag" data-prompt="What are the top growing market sectors in Q4 2026?">🔥 Top growing sectors</span>
+        <span class="ask-tag" data-prompt="Provide a SWOT analysis of OpenAI as a competitor in the AI market.">🏢 Competitor SWOT</span>
+        <span class="ask-tag" data-prompt="What are the latest FinTech funding trends?">💹 FinTech funding trends</span>
+        <span class="ask-tag" data-prompt="What are the most significant M&A deals in tech in 2026?">📰 Recent M&A activity</span>
+        <span class="ask-tag" data-prompt="Which emerging markets offer the best investment opportunity in 2026?">🌍 Emerging markets 2026</span>
+        <span class="ask-tag" data-prompt="What is the current AI adoption rate in enterprise companies?">🤖 AI adoption rates</span>
+      </div>
+      <!-- Inline AI Answer Box -->
+      <div id="dash-answer-box" style="display:none;margin-top:16px;background:#fff;border:1px solid #c7d2fe;border-radius:12px;padding:18px 20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="width:28px;height:28px;border-radius:7px;background:#ede9fe;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="15" height="15" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <strong style="font-size:13px;">InsightIQ AI</strong>
+          <span id="dash-model-badge" style="font-size:11px;color:#818cf8;margin-left:4px;"></span>
+        </div>
+        <div id="dash-answer-text" style="font-size:13px;line-height:1.75;color:#1e1b4b;white-space:pre-wrap;"></div>
+        <div style="margin-top:10px;"><a href="ai-search.html" style="font-size:12px;color:#4f46e5;text-decoration:none;">Open full AI Search →</a></div>
+      </div>
+      <div id="dash-error-box" style="display:none;margin-top:12px;background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;font-size:13px;color:#b91c1c;"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-3">
+      <div class="stat-card">
+        <div class="stat-icon si-purple"><svg width="22" height="22" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div><div class="stat-label">Sources Monitored</div><div class="stat-val">24,810</div><div class="stat-delta delta-up">↑ 340 added this week</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-cyan"><svg width="22" height="22" fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>
+        <div><div class="stat-label">Trends Detected</div><div class="stat-val">1,042</div><div class="stat-delta delta-up">↑ 87 new today</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon si-green"><svg width="22" height="22" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><div class="stat-label">Competitors Tracked</div><div class="stat-val">138</div><div class="stat-delta delta-up">↑ 6 added this month</div></div>
+      </div>
+    </div>
+
+    <!-- Quick Nav Cards -->
+    <div class="grid-4" style="margin-bottom:20px;">
+      <a href="ai-search.html" class="qnav-card"><div class="qnav-icon" style="background:#ede9fe;"><svg width="24" height="24" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div class="qnav-title">AI Search</div><div class="qnav-sub">Ask anything, get instant insights</div></a>
+      <a href="market-trends.html" class="qnav-card"><div class="qnav-icon" style="background:#cffafe;"><svg width="24" height="24" fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="qnav-title">Market Trends</div><div class="qnav-sub">1,042 live trends tracked</div></a>
+      <a href="competitor-intel.html" class="qnav-card"><div class="qnav-icon" style="background:#dcfce7;"><svg width="24" height="24" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="qnav-title">Competitor Intel</div><div class="qnav-sub">138 companies monitored</div></a>
+      <a href="sentiment.html" class="qnav-card"><div class="qnav-icon" style="background:#fef3c7;"><svg width="24" height="24" fill="none" stroke="#b45309" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="qnav-title">Sentiment Analysis</div><div class="qnav-sub">450K mentions scanned</div></a>
+    </div>
+
+    <!-- AI Insights Feed -->
+    <div class="card">
+      <div class="card-header"><h3>Latest AI-Generated Insights</h3><a href="my-reports.html" class="link">View all reports →</a></div>
+      <div class="card-body" style="padding:12px 18px;">
+        <div class="insight-item"><div class="insight-icon ii-purple"><svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div><div><div class="insight-title">Generative AI spending up 340% YoY</div><div class="insight-desc">Enterprise adoption accelerating sharply; cloud AI services now top $280B globally.</div><div class="insight-time">2 hours ago · 1,240 sources</div></div></div>
+        <div class="insight-item"><div class="insight-icon ii-red"><svg width="18" height="18" fill="none" stroke="#b91c1c" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><div class="insight-title">EV supply chain disruption risk elevated</div><div class="insight-desc">Lithium shortages in Chile may impact Q1 2027 production targets for 4 major OEMs.</div><div class="insight-time">5 hours ago · 870 sources</div></div></div>
+        <div class="insight-item"><div class="insight-icon ii-cyan"><svg width="18" height="18" fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="insight-title">FinTech M&A activity hits 3-year high</div><div class="insight-desc">$42B in deals closed in Nov 2026; payments and lending sectors led consolidation.</div><div class="insight-time">8 hours ago · 530 sources</div></div></div>
+        <div class="insight-item"><div class="insight-icon ii-green"><svg width="18" height="18" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="insight-title">New ESG regulation boosts green tech stocks</div><div class="insight-desc">EU's Green Deal update signals €120B in procurement preferences for sustainable tech.</div><div class="insight-time">12 hours ago · 740 sources</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = "http://localhost:3001";
+
+  const promptInput = document.getElementById("dash-prompt");
+  const askBtn      = document.getElementById("dash-ask-btn");
+  const answerBox   = document.getElementById("dash-answer-box");
+  const answerText  = document.getElementById("dash-answer-text");
+  const modelBadge  = document.getElementById("dash-model-badge");
+  const errorBox    = document.getElementById("dash-error-box");
+
+  async function askGemini(prompt) {
+    if (!prompt.trim()) return;
+    askBtn.disabled = true;
+    askBtn.textContent = "Thinking…";
+    answerBox.style.display = "none";
+    errorBox.style.display  = "none";
+    answerText.textContent  = "";
+
+    try {
+      const res  = await fetch(`${API_BASE}/api/research`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Server error");
+      answerText.textContent = data.answer;
+      modelBadge.textContent = `· ${data.model}`;
+      answerBox.style.display = "block";
+    } catch (err) {
+      errorBox.textContent   = `⚠️ ${err.message}`;
+      errorBox.style.display = "block";
+    } finally {
+      askBtn.disabled    = false;
+      askBtn.innerHTML   = '<svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Ask AI';
+    }
+  }
+
+  askBtn.addEventListener("click", () => askGemini(promptInput.value));
+  promptInput.addEventListener("keydown", (e) => { if (e.key === "Enter") askGemini(promptInput.value); });
+
+  // Suggestion tags — fill input and fire
+  document.querySelectorAll(".ask-tag[data-prompt]").forEach((tag) => {
+    tag.addEventListener("click", () => {
+      promptInput.value = tag.dataset.prompt;
+      askGemini(tag.dataset.prompt);
+    });
+  });
+</script>
+</body>
+</html>

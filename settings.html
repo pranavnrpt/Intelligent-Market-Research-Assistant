@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightIQ – Settings</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .settings-section { margin-bottom:28px; }
+    .settings-section h4 { font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+    .setting-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); }
+    .setting-row:last-child { border-bottom:none; }
+    .setting-info .title { font-size:13px; font-weight:600; }
+    .setting-info .desc { font-size:12px; color:var(--muted); margin-top:2px; }
+  </style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
+    <div><span class="logo-text">InsightIQ</span><small class="logo-sub">Market Research AI</small></div>
+  </div>
+  <nav>
+    <div class="nav-section">Research</div>
+    <a href="index.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="ai-search.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>AI Search</a>
+    <a href="market-trends.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Market Trends</a>
+    <a href="competitor-intel.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Competitor Intel</a>
+    <a href="sentiment.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Sentiment Analysis</a>
+    <div class="nav-section">Reports</div>
+    <a href="my-reports.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Reports</a>
+    <a href="analytics.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <a href="scheduled-scans.html"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Scheduled Scans</a>
+    <div class="nav-section">System</div>
+    <a href="settings.html" class="active"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="avatar">AK</div><div><div class="sf-name">Arjun Kapoor</div><div class="sf-role">Strategy Analyst</div></div></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left"><h1>Settings</h1><p>Manage your account, notifications, and AI preferences</p></div>
+    <div class="topbar-right">
+      <button id="save-btn" class="btn btn-primary">Save Changes</button>
+    </div>
+  </header>
+  <div class="content">
+
+    <div class="grid-2">
+      <!-- Profile -->
+      <div class="card">
+        <div class="card-header"><h3>Profile</h3></div>
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+            <div class="avatar" style="width:56px;height:56px;font-size:20px;flex-shrink:0;">AK</div>
+            <div><div style="font-size:15px;font-weight:700;">Arjun Kapoor</div><div style="font-size:12px;color:var(--muted);">arjun.kapoor@company.com</div><div style="margin-top:4px;"><span class="badge badge-purple">Pro Plan</span></div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input id="s-firstName" class="form-input" type="text" value="Arjun" /></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input id="s-lastName" class="form-input" type="text" value="Kapoor" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Email</label><input id="s-email" class="form-input" type="email" value="arjun.kapoor@company.com" /></div>
+            <div class="form-group"><label class="form-label">Role</label><input id="s-role" class="form-input" type="text" value="Strategy Analyst" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Company</label><input id="s-company" class="form-input" type="text" value="Nexus Strategy Group" /></div>
+        </div>
+      </div>
+
+      <!-- AI Preferences -->
+      <div class="card">
+        <div class="card-header"><h3>AI Preferences</h3></div>
+        <div class="card-body">
+          <div class="settings-section">
+            <h4>AI Behaviour</h4>
+            <div class="setting-row"><div class="setting-info"><div class="title">Enhanced Context Reasoning</div><div class="desc">Use multi-step reasoning for complex market queries</div></div><label class="switch"><input id="s-ai-reasoning" type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-info"><div class="title">Auto-generate Executive Summary</div><div class="desc">Prepend a 3-line summary to every AI response</div></div><label class="switch"><input id="s-ai-summary" type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-info"><div class="title">Include Source Citations</div><div class="desc">Show source count and confidence score for answers</div></div><label class="switch"><input id="s-ai-citations" type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-info"><div class="title">Competitor Auto-Alert</div><div class="desc">Notify when tracked competitors make major moves</div></div><label class="switch"><input id="s-ai-alert" type="checkbox" /><span class="slider"></span></label></div>
+          </div>
+          <div class="form-group"><label class="form-label">Default Industry Focus</label>
+            <select id="s-industry" class="form-select"><option>Artificial Intelligence</option><option>Electric Vehicles</option><option>FinTech</option><option>HealthTech</option><option>All Industries</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="card">
+      <div class="card-header"><h3>Notifications</h3><span class="sub">Control how InsightIQ alerts you</span></div>
+      <div class="card-body">
+        <div class="settings-section" style="margin-bottom:0;">
+          <h4>Alert Types</h4>
+          <div class="setting-row"><div class="setting-info"><div class="title">Breaking Market News</div><div class="desc">Instant alerts on major market events</div></div><label class="switch"><input id="s-n-breaking" type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div class="setting-info"><div class="title">Competitor Activity Alerts</div><div class="desc">When monitored companies publish news, raise funds, or file patents</div></div><label class="switch"><input id="s-n-competitor" type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div class="setting-info"><div class="title">Scheduled Scan Completion</div><div class="desc">Email summary when a scheduled scan finishes</div></div><label class="switch"><input id="s-n-scan" type="checkbox" checked /><span class="slider"></span></label></div>
+          <div class="setting-row"><div class="setting-info"><div class="title">Weekly Digest Email</div><div class="desc">Summary of top trends and insights every Monday</div></div><label class="switch"><input id="s-n-weekly" type="checkbox" /><span class="slider"></span></label></div>
+          <div class="setting-row"><div class="setting-info"><div class="title">Sentiment Anomaly Alert</div><div class="desc">Alert when any sector sentiment changes by more than ±15%</div></div><label class="switch"><input id="s-n-sentiment" type="checkbox" checked /><span class="slider"></span></label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Sources -->
+    <div class="card">
+      <div class="card-header"><h3>Data Sources</h3><span class="sub">24,810 sources connected</span></div>
+      <table>
+        <thead><tr><th>Source</th><th>Category</th><th>Articles/Day</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Reuters / Bloomberg</strong></td><td>News Media</td><td>4,200</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
+          <tr><td><strong>Twitter/X API</strong></td><td>Social Media</td><td>12,000</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
+          <tr><td><strong>arXiv / Semantic Scholar</strong></td><td>Research Papers</td><td>340</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
+          <tr><td><strong>SEC EDGAR</strong></td><td>Regulatory</td><td>180</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
+          <tr><td><strong>EU Official Journal</strong></td><td>Regulatory</td><td>60</td><td><span class="badge badge-amber">Partial</span></td><td><a href="#" class="link">Fix</a></td></tr>
+          <tr><td><strong>Crunchbase</strong></td><td>Funding Data</td><td>420</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" style="
+  display:none; position:fixed; bottom:28px; right:28px; z-index:9999;
+  background:#1e1b4b; color:#fff; padding:12px 20px; border-radius:10px;
+  font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25); opacity:0; transition:opacity 0.25s;
+">
+  <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Settings saved!</span>
+</div>
+
+<script>
+  // ── All fields keyed by their localStorage key ──────────────────────
+  const TEXT_FIELDS = [
+    "s-firstName", "s-lastName", "s-email", "s-role", "s-company"
+  ];
+  const TOGGLE_FIELDS = [
+    "s-ai-reasoning", "s-ai-summary", "s-ai-citations", "s-ai-alert",
+    "s-n-breaking",   "s-n-competitor", "s-n-scan", "s-n-weekly", "s-n-sentiment"
+  ];
+  const SELECT_FIELDS = ["s-industry"];
+
+  // ── Load saved values from localStorage on page load ────────────────
+  function loadSettings() {
+    TEXT_FIELDS.forEach(id => {
+      const el  = document.getElementById(id);
+      const val = localStorage.getItem(id);
+      if (el && val !== null) el.value = val;
+    });
+    TOGGLE_FIELDS.forEach(id => {
+      const el  = document.getElementById(id);
+      const val = localStorage.getItem(id);
+      if (el && val !== null) el.checked = (val === "true");
+    });
+    SELECT_FIELDS.forEach(id => {
+      const el  = document.getElementById(id);
+      const val = localStorage.getItem(id);
+      if (el && val !== null) {
+        for (const opt of el.options) {
+          if (opt.value === val || opt.text === val) { opt.selected = true; break; }
+        }
+      }
+    });
+
+    // Update the visible profile name from saved first/last name
+    updateProfileDisplay();
+  }
+
+  // ── Save all values to localStorage ─────────────────────────────────
+  function saveSettings() {
+    TEXT_FIELDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) localStorage.setItem(id, el.value.trim());
+    });
+    TOGGLE_FIELDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) localStorage.setItem(id, el.checked);
+    });
+    SELECT_FIELDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) localStorage.setItem(id, el.options[el.selectedIndex].text);
+    });
+
+    updateProfileDisplay();
+    showToast("Settings saved successfully!");
+  }
+
+  // ── Reflect saved name/email in the profile header ──────────────────
+  function updateProfileDisplay() {
+    const fn   = document.getElementById("s-firstName");
+    const ln   = document.getElementById("s-lastName");
+    const em   = document.getElementById("s-email");
+    const disp = document.querySelector(".card-body .avatar + div div:first-child");
+    const mail = document.querySelector(".card-body .avatar + div div:nth-child(2)");
+    if (disp && fn && ln) disp.textContent = `${fn.value} ${ln.value}`.trim();
+    if (mail && em)        mail.textContent = em.value.trim();
+  }
+
+  // ── Toast helper ────────────────────────────────────────────────────
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    document.getElementById("toast-msg").textContent = msg;
+    toast.style.display = "flex";
+    // Force reflow so transition fires
+    toast.getBoundingClientRect();
+    toast.style.opacity = "1";
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.opacity = "0";
+      setTimeout(() => { toast.style.display = "none"; }, 260);
+    }, 2800);
+  }
+
+  // ── Wire up Save button ──────────────────────────────────────────────
+  document.getElementById("save-btn").addEventListener("click", saveSettings);
+
+  // ── Load on startup ─────────────────────────────────────────────────
+  loadSettings();
+</script>
+</body>
+</html>
