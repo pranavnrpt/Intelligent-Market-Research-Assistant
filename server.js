@@ -38,13 +38,13 @@ app.post("/api/research", async (req, res) => {
       "Always cite confidence levels (High/Medium/Low) for key claims.";
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-2.0-flash-lite",
       config: { systemInstruction },
       contents: prompt.trim(),
     });
 
     const answer = response.text ?? "(No response generated)";
-    return res.json({ answer, model: "gemini-2.5-flash" });
+    return res.json({ answer, model: "gemini-2.0-flash-lite" });
   } catch (err) {
     console.error("Gemini API error:", err);
     return res

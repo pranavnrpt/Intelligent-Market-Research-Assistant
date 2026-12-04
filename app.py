@@ -43,12 +43,12 @@ def research():
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-2.0-flash-lite",
             contents=prompt,
             config={"system_instruction": SYSTEM_INSTRUCTION},
         )
         answer = response.text or "(No response generated)"
-        return jsonify({"answer": answer, "model": "gemini-2.5-flash"})
+        return jsonify({"answer": answer, "model": "gemini-2.0-flash-lite"})
 
     except Exception as e:
         print(f"Gemini error: {e}")
