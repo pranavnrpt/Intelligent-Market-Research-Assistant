@@ -119,7 +119,7 @@
 </div>
 
 <script>
-  const API_BASE = "http://localhost:3001";
+  const API_BASE = "http://localhost:5000";
 
   const promptInput  = document.getElementById("search-prompt");
   const askBtn       = document.getElementById("search-ask-btn");
@@ -158,7 +158,7 @@
       // Append to history table
       addToHistory(prompt);
     } catch (err) {
-      errorBox.textContent   = `⚠️ ${err.message}. Make sure the backend is running: cd market-research && node server.js`;
+      errorBox.textContent   = `⚠️ ${err.message}. Make sure the backend is running: cd market-research &amp;&amp; python app.py`;
       errorBox.style.display = "block";
     } finally {
       loadingCard.style.display = "none";

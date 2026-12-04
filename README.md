@@ -1,10 +1,10 @@
 # 🔍 InsightIQ — Intelligent Market Research Assistant
 
-> An AI-powered market research dashboard built with HTML/CSS/JS + Node.js (Express) + Google Gemini API.
+> An AI-powered market research dashboard built with HTML/CSS/JS + Python Flask + Google Gemini API.
 
 ![HTML](https://img.shields.io/badge/HTML-87%25-orange)
 ![CSS](https://img.shields.io/badge/CSS-10%25-blue)
-![JavaScript](https://img.shields.io/badge/JavaScript-1.5%25-yellow)
+![Python](https://img.shields.io/badge/Python-Flask-blue)
 
 ---
 
@@ -16,7 +16,7 @@
 - 💬 **Sentiment Analysis** — NLP across 450K+ mentions (news, Reddit, LinkedIn, X)
 - 📊 **Analytics** — Query history, source breakdown, monthly usage charts
 - 🗓️ **Scheduled Scans** — Automate research at set intervals
-- ⚙️ **Settings** — Save profile, AI preferences, and notification toggles (persisted via localStorage)
+- ⚙️ **Settings** — Save profile, AI preferences, and notification toggles
 
 ---
 
@@ -34,33 +34,33 @@ cp .env.example .env
 ```
 Open `.env` and replace `your_gemini_api_key_here` with your key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
-### 3. Install dependencies
+### 3. Install Python dependencies
 ```bash
-npm install
+pip install -r requirements.txt
 ```
 
-### 4. Start the backend server
+### 4. Start the Flask backend
 ```bash
-npm start
+python app.py
 ```
 You should see:
 ```
-✅  InsightIQ backend running at http://localhost:3001
-   Open: http://localhost:3001/index.html
+✅  InsightIQ Flask backend running at http://localhost:5000
+   Open: http://localhost:5000/index.html
 ```
 
 ### 5. Open the app
-Navigate to **http://localhost:3001/index.html** in your browser.
+Navigate to **http://localhost:5000/index.html** in your browser.
 
 ---
 
 ## 📁 Project Structure
 
 ```
-├── server.js              # Express backend — proxies Gemini API calls
+├── app.py                 # Flask backend — proxies Gemini API calls
+├── requirements.txt       # Python dependencies
 ├── .env                   # Your secret API key (gitignored)
 ├── .env.example           # Safe template to share
-├── package.json           # Node dependencies
 ├── shared.css             # Shared stylesheet for all pages
 ├── index.html             # Dashboard
 ├── ai-search.html         # Full AI Search page (live Gemini answers)
@@ -79,7 +79,7 @@ Navigate to **http://localhost:3001/index.html** in your browser.
 
 - The Gemini API key is stored in `.env` and never committed to git
 - `.gitignore` excludes `.env`, `node_modules/`, and OS files
-- The Express backend proxies all AI calls so the key is never exposed to the browser
+- The Flask backend proxies all AI calls so the key is never exposed to the browser
 
 ---
 
@@ -88,8 +88,8 @@ Navigate to **http://localhost:3001/index.html** in your browser.
 | Layer | Technology |
 |---|---|
 | Frontend | HTML5, CSS3, Vanilla JS |
-| Backend | Node.js, Express |
-| AI | Google Gemini 2.0 Flash (`@google/genai`) |
+| Backend | Python 3, Flask, Flask-CORS |
+| AI | Google Gemini 2.5 Flash (`google-genai`) |
 | Storage | Browser localStorage (settings) |
 
 ---

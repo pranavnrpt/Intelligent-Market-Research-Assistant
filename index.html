@@ -133,7 +133,7 @@
 </div>
 
 <script>
-  const API_BASE = "http://localhost:3001";
+  const API_BASE = "http://localhost:5000";
 
   const promptInput = document.getElementById("dash-prompt");
   const askBtn      = document.getElementById("dash-ask-btn");
@@ -179,7 +179,7 @@
       promptInput.value = tag.dataset.prompt;
       askGemini(tag.dataset.prompt);
     });
-  });
+  })
 </script>
 </body>
 </html>
