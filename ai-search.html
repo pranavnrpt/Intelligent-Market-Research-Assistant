@@ -102,15 +102,15 @@
 
     <!-- Recent searches -->
     <div class="card">
-      <div class="card-header"><h3>Recent Searches</h3><span class="sub">Last 7 days</span></div>
-      <table>
+      <div class="card-header"><h3>Recent Searches</h3><span class="sub">Last 7 days · Click View to re-run</span></div>
+      <table id="history-table">
         <thead><tr><th>Query</th><th>Sources</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><strong>Top AI market trends Q4 2026</strong></td><td>1,240</td><td>Dec 4, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
-          <tr><td><strong>EV supply chain risk analysis</strong></td><td>870</td><td>Dec 3, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
-          <tr><td><strong>FinTech M&A landscape Nov 2026</strong></td><td>530</td><td>Dec 3, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
-          <tr><td><strong>ESG regulation impact EU tech sector</strong></td><td>740</td><td>Dec 2, 2026</td><td><span class="badge badge-green">Done</span></td><td><a href="#" class="link">View</a></td></tr>
-          <tr><td><strong>Quantum computing commercial readiness</strong></td><td>320</td><td>Dec 1, 2026</td><td><span class="badge badge-amber">Partial</span></td><td><a href="#" class="link">View</a></td></tr>
+          <tr><td><strong>Top AI market trends Q4 2026</strong></td><td>1,240</td><td>Dec 4, 2026</td><td><span class="badge badge-green">Done</span></td><td><button class="link view-btn" data-query="Top AI market trends Q4 2026">View</button></td></tr>
+          <tr><td><strong>EV supply chain risk analysis</strong></td><td>870</td><td>Dec 3, 2026</td><td><span class="badge badge-green">Done</span></td><td><button class="link view-btn" data-query="EV supply chain risk analysis">View</button></td></tr>
+          <tr><td><strong>FinTech M&A landscape Nov 2026</strong></td><td>530</td><td>Dec 3, 2026</td><td><span class="badge badge-green">Done</span></td><td><button class="link view-btn" data-query="FinTech M&A landscape Nov 2026">View</button></td></tr>
+          <tr><td><strong>ESG regulation impact EU tech sector</strong></td><td>740</td><td>Dec 2, 2026</td><td><span class="badge badge-green">Done</span></td><td><button class="link view-btn" data-query="ESG regulation impact EU tech sector">View</button></td></tr>
+          <tr><td><strong>Quantum computing commercial readiness</strong></td><td>320</td><td>Dec 1, 2026</td><td><span class="badge badge-amber">Partial</span></td><td><button class="link view-btn" data-query="Quantum computing commercial readiness">View</button></td></tr>
         </tbody>
       </table>
     </div>
@@ -185,6 +185,17 @@
       askGemini(tag.dataset.prompt);
     });
   });
+
+  // "View" buttons in history table — re-run that query
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("view-btn")) {
+      const q = e.target.dataset.query;
+      promptInput.value = q;
+      askGemini(q);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
 </script>
+<style>.view-btn{background:none;border:none;cursor:pointer;color:var(--primary);font-size:13px;font-weight:600;padding:0;}</style>
 </body>
 </html>

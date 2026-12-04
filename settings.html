@@ -105,12 +105,12 @@
       <table>
         <thead><tr><th>Source</th><th>Category</th><th>Articles/Day</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><strong>Reuters / Bloomberg</strong></td><td>News Media</td><td>4,200</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
-          <tr><td><strong>Twitter/X API</strong></td><td>Social Media</td><td>12,000</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
-          <tr><td><strong>arXiv / Semantic Scholar</strong></td><td>Research Papers</td><td>340</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
-          <tr><td><strong>SEC EDGAR</strong></td><td>Regulatory</td><td>180</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
-          <tr><td><strong>EU Official Journal</strong></td><td>Regulatory</td><td>60</td><td><span class="badge badge-amber">Partial</span></td><td><a href="#" class="link">Fix</a></td></tr>
-          <tr><td><strong>Crunchbase</strong></td><td>Funding Data</td><td>420</td><td><span class="badge badge-green">Connected</span></td><td><a href="#" class="link">Configure</a></td></tr>
+          <tr><td><strong>Reuters / Bloomberg</strong></td><td>News Media</td><td>4,200</td><td><span class="badge badge-green">Connected</span></td><td><button class="link ds-configure" data-source="Reuters / Bloomberg" data-key="API_KEY_RB" data-limit="4200">Configure</button></td></tr>
+          <tr><td><strong>Twitter/X API</strong></td><td>Social Media</td><td>12,000</td><td><span class="badge badge-green">Connected</span></td><td><button class="link ds-configure" data-source="Twitter/X API" data-key="API_KEY_X" data-limit="12000">Configure</button></td></tr>
+          <tr><td><strong>arXiv / Semantic Scholar</strong></td><td>Research Papers</td><td>340</td><td><span class="badge badge-green">Connected</span></td><td><button class="link ds-configure" data-source="arXiv / Semantic Scholar" data-key="API_KEY_AX" data-limit="340">Configure</button></td></tr>
+          <tr><td><strong>SEC EDGAR</strong></td><td>Regulatory</td><td>180</td><td><span class="badge badge-green">Connected</span></td><td><button class="link ds-configure" data-source="SEC EDGAR" data-key="API_KEY_SEC" data-limit="180">Configure</button></td></tr>
+          <tr id="eu-row"><td><strong>EU Official Journal</strong></td><td>Regulatory</td><td>60</td><td><span class="badge badge-amber" id="eu-status">Partial</span></td><td><button class="link" id="eu-fix-btn">Fix</button></td></tr>
+          <tr><td><strong>Crunchbase</strong></td><td>Funding Data</td><td>420</td><td><span class="badge badge-green">Connected</span></td><td><button class="link ds-configure" data-source="Crunchbase" data-key="API_KEY_CB" data-limit="420">Configure</button></td></tr>
         </tbody>
       </table>
     </div>
@@ -216,6 +216,53 @@
 
   // ── Load on startup ─────────────────────────────────────────────────
   loadSettings();
+
+  // ── Data Source Configure buttons ───────────────────────────────────
+  document.querySelectorAll(".ds-configure").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("ds-modal-title").textContent = `Configure — ${btn.dataset.source}`;
+      document.getElementById("ds-api-key").value           = btn.dataset.key;
+      document.getElementById("ds-rate-limit").value        = btn.dataset.limit;
+      document.getElementById("ds-modal").style.display     = "flex";
+    });
+  });
+  document.getElementById("ds-save").addEventListener("click", () => {
+    document.getElementById("ds-modal").style.display = "none";
+    showToast("Data source configuration saved!");
+  });
+  document.getElementById("ds-close").addEventListener("click",  () => document.getElementById("ds-modal").style.display = "none");
+  document.getElementById("ds-close2").addEventListener("click", () => document.getElementById("ds-modal").style.display = "none");
+  document.addEventListener("click", e => { if (e.target.id === "ds-modal") document.getElementById("ds-modal").style.display = "none"; });
+
+  // ── EU Fix button ────────────────────────────────────────────────────
+  document.getElementById("eu-fix-btn").addEventListener("click", () => {
+    document.getElementById("eu-status").textContent  = "Connected";
+    document.getElementById("eu-status").className   = "badge badge-green";
+    document.getElementById("eu-fix-btn").textContent = "Configure";
+    document.getElementById("eu-fix-btn").classList.add("ds-configure");
+    document.getElementById("eu-fix-btn").dataset.source = "EU Official Journal";
+    document.getElementById("eu-fix-btn").dataset.key    = "API_KEY_EU";
+    document.getElementById("eu-fix-btn").dataset.limit  = "60";
+    showToast("EU Official Journal connection fixed!");
+  });
 </script>
+
+<!-- Data Source Configure Modal -->
+<div id="ds-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:90%;max-width:480px;padding:28px 30px;position:relative;">
+    <button id="ds-close" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:#6b7280;">✕</button>
+    <div id="ds-modal-title" style="font-size:16px;font-weight:800;color:#1e1b4b;margin-bottom:20px;">Configure Source</div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">API Key</label><input id="ds-api-key" class="form-input" type="text" placeholder="Enter API key" /></div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Daily Article Limit</label><input id="ds-rate-limit" class="form-input" type="number" /></div>
+    <div class="form-group" style="margin-bottom:16px;"><label class="form-label">Status</label>
+      <select class="form-select"><option>Enabled</option><option>Disabled</option><option>Rate-limited</option></select>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button id="ds-save" class="btn btn-primary">Save Configuration</button>
+      <button id="ds-close2" class="btn btn-outline">Cancel</button>
+    </div>
+  </div>
+</div>
+<style>.ds-configure,.link{background:none;border:none;cursor:pointer;color:var(--primary);font-size:13px;font-weight:600;padding:0;}</style>
 </body>
 </html>

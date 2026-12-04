@@ -33,7 +33,7 @@
     <div class="topbar-left"><h1>Scheduled Scans</h1><p>5 active scans · Next run: tomorrow 9:00 AM</p></div>
     <div class="topbar-right">
       <a href="settings.html" class="btn btn-outline">Notifications</a>
-      <a href="#" class="btn btn-primary">+ New Scan</a>
+      <button class="btn btn-primary" id="new-scan-btn">+ New Scan</button>
     </div>
   </header>
   <div class="content">
@@ -52,31 +52,31 @@
           <div class="insight-icon ii-purple"><svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>
           <div class="scan-info"><div class="scan-title">AI Market Daily Digest</div><div class="scan-freq">Daily · 06:00 AM · 24 sources · <a href="market-trends.html" class="link">Market Trends</a></div></div>
           <span class="badge badge-green">Active</span>
-          <a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">Edit</a>
+          <button class="btn btn-outline scan-edit" style="padding:5px 12px;font-size:12px;" data-name="AI Market Daily Digest" data-freq="Daily" data-topic="AI market news and trends">Edit</button>
         </div>
         <div class="scan-item">
           <div class="insight-icon ii-red"><svg width="18" height="18" fill="none" stroke="#b91c1c" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
           <div class="scan-info"><div class="scan-title">Competitor Monitoring — Top 10</div><div class="scan-freq">Every 6 hours · 138 companies · <a href="competitor-intel.html" class="link">Competitor Intel</a></div></div>
           <span class="badge badge-green">Active</span>
-          <a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">Edit</a>
+          <button class="btn btn-outline scan-edit" style="padding:5px 12px;font-size:12px;" data-name="Competitor Monitoring — Top 10" data-freq="Every 6 hours" data-topic="Competitor activity and market moves">Edit</button>
         </div>
         <div class="scan-item">
           <div class="insight-icon ii-amber"><svg width="18" height="18" fill="none" stroke="#b45309" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
           <div class="scan-info"><div class="scan-title">Sentiment Hourly Pulse</div><div class="scan-freq">Hourly · 450K mentions · <a href="sentiment.html" class="link">Sentiment Analysis</a></div></div>
           <span class="badge badge-green">Active</span>
-          <a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">Edit</a>
+          <button class="btn btn-outline scan-edit" style="padding:5px 12px;font-size:12px;" data-name="Sentiment Hourly Pulse" data-freq="Hourly" data-topic="Market sentiment across all sectors">Edit</button>
         </div>
         <div class="scan-item">
           <div class="insight-icon ii-cyan"><svg width="18" height="18" fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
           <div class="scan-info"><div class="scan-title">Weekly FinTech Report</div><div class="scan-freq">Weekly · Monday 09:00 AM · Auto-publishes to <a href="my-reports.html" class="link">My Reports</a></div></div>
           <span class="badge badge-green">Active</span>
-          <a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">Edit</a>
+          <button class="btn btn-outline scan-edit" style="padding:5px 12px;font-size:12px;" data-name="Weekly FinTech Report" data-freq="Weekly" data-topic="FinTech funding, M&A, and regulatory news">Edit</button>
         </div>
-        <div class="scan-item">
+        <div class="scan-item" id="esg-scan-item">
           <div class="insight-icon ii-green"><svg width="18" height="18" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
           <div class="scan-info"><div class="scan-title">ESG Regulatory Alerts</div><div class="scan-freq">Real-time alerts · EU & US regulatory feeds · Email + Dashboard</div></div>
-          <span class="badge badge-amber">Paused</span>
-          <a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">Resume</a>
+          <span class="badge badge-amber" id="esg-badge">Paused</span>
+          <button class="btn btn-outline" id="resume-btn" style="padding:5px 12px;font-size:12px;">Resume</button>
         </div>
       </div>
     </div>
@@ -97,11 +97,102 @@
             <select class="form-select"><option>Dashboard only</option><option>Email + Dashboard</option><option>Auto-publish to Reports</option></select>
           </div>
         </div>
-        <a href="#" class="btn btn-primary" style="margin-top:4px;">Create Scan</a>
+        <button class="btn btn-primary" id="create-scan-btn" style="margin-top:4px;">Create Scan</button>
       </div>
     </div>
 
   </div>
 </div>
+
+<!-- Edit Scan Modal -->
+<div id="edit-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:90%;max-width:500px;padding:28px 30px;position:relative;">
+    <button id="edit-close" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:#6b7280;">✕</button>
+    <div style="font-size:16px;font-weight:800;color:#1e1b4b;margin-bottom:20px;">Edit Scan</div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Scan Name</label><input id="edit-name" class="form-input" type="text" /></div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Research Topic</label><input id="edit-topic" class="form-input" type="text" /></div>
+    <div class="form-group" style="margin-bottom:16px;"><label class="form-label">Frequency</label>
+      <select id="edit-freq" class="form-select"><option>Daily</option><option>Every 6 hours</option><option>Hourly</option><option>Weekly</option><option>Real-time</option></select>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button id="edit-save" class="btn btn-primary">Save Changes</button>
+      <button id="edit-close2" class="btn btn-outline">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="scan-toast" style="display:none;position:fixed;bottom:28px;right:28px;z-index:9999;background:#1e1b4b;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.25);opacity:0;transition:opacity 0.25s;align-items:center;gap:8px;">
+  <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="scan-toast-msg"></span>
+</div>
+
+<script>
+  // ── Edit scan buttons ───────────────────────────────────────────────
+  document.querySelectorAll(".scan-edit").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("edit-name").value  = btn.dataset.name;
+      document.getElementById("edit-topic").value = btn.dataset.topic;
+      const sel = document.getElementById("edit-freq");
+      for (const o of sel.options) { if (o.text === btn.dataset.freq) { o.selected = true; break; } }
+      showModal("edit-modal");
+    });
+  });
+  document.getElementById("edit-save").addEventListener("click", () => {
+    hideModal("edit-modal");
+    showToast("Scan updated successfully!");
+  });
+  document.getElementById("edit-close").addEventListener("click",  () => hideModal("edit-modal"));
+  document.getElementById("edit-close2").addEventListener("click", () => hideModal("edit-modal"));
+
+  // ── Resume button ───────────────────────────────────────────────────
+  document.getElementById("resume-btn").addEventListener("click", () => {
+    document.getElementById("esg-badge").textContent  = "Active";
+    document.getElementById("esg-badge").className   = "badge badge-green";
+    document.getElementById("resume-btn").textContent = "Pause";
+    showToast("ESG Regulatory Alerts resumed!");
+  });
+
+  // ── New Scan / Create Scan — scroll to form ──────────────────────
+  document.getElementById("new-scan-btn").addEventListener("click", () => {
+    document.querySelector(".card:last-of-type").scrollIntoView({ behavior: "smooth" });
+    document.querySelector("#create-scan-btn").closest(".card").style.border = "2px solid #4f46e5";
+    setTimeout(() => document.querySelector("#create-scan-btn").closest(".card").style.border = "", 1800);
+  });
+
+  // ── Create Scan ──────────────────────────────────────────────────
+  document.getElementById("create-scan-btn").addEventListener("click", () => {
+    const name  = document.querySelector('.card:last-of-type input[type="text"]:first-of-type').value.trim();
+    const topic = document.querySelectorAll('.card:last-of-type input[type="text"]')[1]?.value.trim();
+    const freq  = document.querySelectorAll('.card:last-of-type select')[0]?.value;
+    const deliv = document.querySelectorAll('.card:last-of-type select')[1]?.value;
+    if (!name) { alert("Please enter a scan name."); return; }
+
+    const list = document.querySelector(".card .card-body");
+    const item = document.createElement("div");
+    item.className = "scan-item";
+    item.innerHTML = `
+      <div class="insight-icon ii-purple"><svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div class="scan-info"><div class="scan-title">${name}</div><div class="scan-freq">${freq} · ${deliv}</div></div>
+      <span class="badge badge-green">Active</span>
+      <button class="btn btn-outline" style="padding:5px 12px;font-size:12px;" onclick="showToast('Scan paused')">Pause</button>`;
+    list.appendChild(item);
+    showToast(`"${name}" scan created!`);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "edit-modal") hideModal("edit-modal");
+  });
+
+  function showModal(id) { document.getElementById(id).style.display = "flex"; }
+  function hideModal(id) { document.getElementById(id).style.display = "none"; }
+  function showToast(msg) {
+    const t = document.getElementById("scan-toast");
+    document.getElementById("scan-toast-msg").textContent = msg;
+    t.style.display = "flex"; t.getBoundingClientRect(); t.style.opacity = "1";
+    clearTimeout(t._t);
+    t._t = setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.style.display = "none", 260); }, 2600);
+  }
+</script>
 </body>
 </html>

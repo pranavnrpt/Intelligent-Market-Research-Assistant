@@ -33,7 +33,7 @@
     <div class="topbar-left"><h1>My Reports</h1><p>12 saved reports · 3 shared with team</p></div>
     <div class="topbar-right">
       <a href="ai-search.html" class="btn btn-outline">New Research</a>
-      <a href="#" class="btn btn-primary">+ Create Report</a>
+      <button class="btn btn-primary" id="create-report-btn">+ Create Report</button>
     </div>
   </header>
   <div class="content">
@@ -55,17 +55,17 @@
         <div class="report-card">
           <div class="report-icon si-red"><svg width="20" height="20" fill="none" stroke="#b91c1c" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
           <div><div class="report-title">EV Supply Chain Risk Assessment</div><div class="report-meta">Created Dec 3, 2026 · 870 sources · <span class="badge badge-amber">Draft</span></div></div>
-          <div class="report-actions"><span class="badge badge-red">Risk Report</span><a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">View</a></div>
+          <div class="report-actions"><span class="badge badge-red">Risk Report</span><button class="btn btn-outline rpt-view" style="padding:5px 12px;font-size:12px;" data-title="EV Supply Chain Risk Assessment" data-date="Dec 3, 2026" data-sources="870" data-summary="Analysis of lithium supply chain risks affecting EV production. Key findings: Lithium shortages in Chile may impact Q1 2027 targets for 4 major OEMs. Risk level: High. Recommended action: Diversify supplier base into Australian and Argentinian markets.">View</button></div>
         </div>
         <div class="report-card">
           <div class="report-icon si-cyan"><svg width="20" height="20" fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
           <div><div class="report-title">FinTech M&A Landscape Nov 2026</div><div class="report-meta">Created Dec 3, 2026 · 530 sources · <span class="badge badge-green">Published</span></div></div>
-          <div class="report-actions"><span class="badge badge-cyan">M&A</span><a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">View</a></div>
+          <div class="report-actions"><span class="badge badge-cyan">M&A</span><button class="btn btn-outline rpt-view" style="padding:5px 12px;font-size:12px;" data-title="FinTech M&A Landscape Nov 2026" data-date="Dec 3, 2026" data-sources="530" data-summary="$42B in FinTech deals closed in Nov 2026. Payments and lending sectors led consolidation. Top deals: Stripe acquired Payoneer ($8.2B), Klarna merged with Affirm ($6.1B). Outlook: Consolidation expected to continue into Q1 2027.">View</button></div>
         </div>
         <div class="report-card">
           <div class="report-icon si-green"><svg width="20" height="20" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
           <div><div class="report-title">ESG Regulation Impact — EU Tech 2026</div><div class="report-meta">Created Dec 2, 2026 · 740 sources · <span class="badge badge-green">Shared</span></div></div>
-          <div class="report-actions"><span class="badge badge-green">ESG</span><a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">View</a></div>
+          <div class="report-actions"><span class="badge badge-green">ESG</span><button class="btn btn-outline rpt-view" style="padding:5px 12px;font-size:12px;" data-title="ESG Regulation Impact — EU Tech 2026" data-date="Dec 2, 2026" data-sources="740" data-summary="EU Green Deal update signals €120B in procurement preferences for sustainable tech. Cloud providers must achieve carbon neutrality by 2027. Impact: Software vendors face new reporting obligations. Opportunity: Green-certified vendors gain preferential procurement status.">View</button></div>
         </div>
         <div class="report-card">
           <div class="report-icon si-purple"><svg width="20" height="20" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
@@ -75,12 +75,110 @@
         <div class="report-card">
           <div class="report-icon si-amber"><svg width="20" height="20" fill="none" stroke="#b45309" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
           <div><div class="report-title">Quantum Computing Commercial Readiness</div><div class="report-meta">Created Nov 30, 2026 · 320 sources · <span class="badge badge-amber">Partial</span></div></div>
-          <div class="report-actions"><span class="badge badge-blue">Tech</span><a href="#" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">View</a></div>
+          <div class="report-actions"><span class="badge badge-blue">Tech</span><button class="btn btn-outline rpt-view" style="padding:5px 12px;font-size:12px;" data-title="Quantum Computing Commercial Readiness" data-date="Nov 30, 2026" data-sources="320" data-summary="IBM, Google, and IonQ advancing error correction milestones. Commercial viability estimated 2028–2030 for optimization use-cases. Financial sector early adopters identified. Status: Partial — Awaiting Q4 benchmark data from IBM Heron processor.">View</button></div>
         </div>
       </div>
     </div>
 
   </div>
 </div>
+
+<!-- Report View Modal -->
+<div id="report-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:90%;max-width:600px;max-height:80vh;overflow-y:auto;padding:28px 30px;position:relative;">
+    <button id="modal-close" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:#6b7280;">✕</button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div style="width:36px;height:36px;border-radius:9px;background:#ede9fe;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div>
+        <div id="modal-title" style="font-size:16px;font-weight:800;color:#1e1b4b;"></div>
+        <div id="modal-meta" style="font-size:12px;color:#6b7280;margin-top:2px;"></div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #e5e7eb;padding-top:16px;">
+      <div style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Report Summary</div>
+      <div id="modal-summary" style="font-size:13px;line-height:1.75;color:#1e1b4b;white-space:pre-wrap;"></div>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:10px;">
+      <a href="ai-search.html" class="btn btn-primary" style="font-size:13px;">Re-run with AI →</a>
+      <button id="modal-close2" class="btn btn-outline" style="font-size:13px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Report Modal -->
+<div id="create-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:90%;max-width:520px;padding:28px 30px;position:relative;">
+    <button id="create-close" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:#6b7280;">✕</button>
+    <div style="font-size:16px;font-weight:800;color:#1e1b4b;margin-bottom:20px;">Create New Report</div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Report Title</label><input id="new-report-title" class="form-input" type="text" placeholder="e.g. AI Market Q1 2027 Analysis" /></div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Research Topic / Query</label><input id="new-report-topic" class="form-input" type="text" placeholder="e.g. What are the top AI trends in Q1 2027?" /></div>
+    <div class="form-row" style="margin-bottom:16px;">
+      <div class="form-group"><label class="form-label">Category</label>
+        <select class="form-select" id="new-report-cat"><option>AI / ML</option><option>FinTech</option><option>EV / CleanTech</option><option>Competitor</option><option>ESG</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select class="form-select" id="new-report-status"><option>Draft</option><option>Published</option><option>Shared</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button id="save-new-report" class="btn btn-primary">Create Report</button>
+      <button id="create-close2" class="btn btn-outline">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Report View Modal ──────────────────────────────────────────────
+  document.querySelectorAll(".rpt-view").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("modal-title").textContent   = btn.dataset.title;
+      document.getElementById("modal-meta").textContent    = `Created ${btn.dataset.date} · ${btn.dataset.sources} sources`;
+      document.getElementById("modal-summary").textContent = btn.dataset.summary;
+      showModal("report-modal");
+    });
+  });
+  document.getElementById("modal-close").addEventListener("click",  () => hideModal("report-modal"));
+  document.getElementById("modal-close2").addEventListener("click", () => hideModal("report-modal"));
+
+  // ── Create Report Modal ────────────────────────────────────────────
+  document.getElementById("create-report-btn").addEventListener("click", () => showModal("create-modal"));
+  document.getElementById("create-close").addEventListener("click",  () => hideModal("create-modal"));
+  document.getElementById("create-close2").addEventListener("click", () => hideModal("create-modal"));
+
+  document.getElementById("save-new-report").addEventListener("click", () => {
+    const title  = document.getElementById("new-report-title").value.trim();
+    const topic  = document.getElementById("new-report-topic").value.trim();
+    const cat    = document.getElementById("new-report-cat").value;
+    const status = document.getElementById("new-report-status").value;
+    if (!title) { alert("Please enter a report title."); return; }
+
+    // Inject new card at top of list
+    const body = document.querySelector(".card .card-body");
+    const card = document.createElement("div");
+    card.className = "report-card";
+    const now = new Date().toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+    const statusClass = status === "Published" ? "badge-green" : status === "Shared" ? "badge-green" : "badge-amber";
+    card.innerHTML = `
+      <div class="report-icon si-purple"><svg width="20" height="20" fill="none" stroke="#6d28d9" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div><div class="report-title">${title}</div><div class="report-meta">Created ${now} · <span class="badge ${statusClass}">${status}</span></div></div>
+      <div class="report-actions"><span class="badge badge-blue">${cat}</span><a href="ai-search.html?q=${encodeURIComponent(topic)}" class="btn btn-outline" style="padding:5px 12px;font-size:12px;">Open in AI Search</a></div>`;
+    body.insertBefore(card, body.firstChild);
+
+    hideModal("create-modal");
+    document.getElementById("new-report-title").value = "";
+    document.getElementById("new-report-topic").value = "";
+  });
+
+  // ── Close on backdrop click ──────────────────────────────────────
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "report-modal")  hideModal("report-modal");
+    if (e.target.id === "create-modal")  hideModal("create-modal");
+  });
+
+  function showModal(id) { const m = document.getElementById(id); m.style.display = "flex"; }
+  function hideModal(id) { const m = document.getElementById(id); m.style.display = "none"; }
+</script>
 </body>
 </html>
